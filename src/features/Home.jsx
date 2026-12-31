@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import products from '../data/products'
+import products from '../data/Products.js'
 import { Card, Img, paths } from '../components'
 import { wa } from '../services'
 import Hero from './Hero'
