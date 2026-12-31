@@ -1,87 +1,81 @@
-//Commente ton code
-import LaptopGaming from "../assets/Lap1.JPEG";
-import LaptopBureautique from "../assets/laptop1.JPG";
-import LaptopGenieCivil from "../assets/laptop2rbg.png";
-import LaptopDesign from "../assets/laptop3.JPG";
-import LaptopGenieLogiciel from "../assets/laptop2rbg.png";
-import LaptopComptabilite from "../assets/laptop1.JPG";
+// price : nombre en FCFA, ou null = "Prix sur demande".
+// Photos stockées dans public/images/
 
-export const products = [
-  {
-    id: 1,
-    name: "HP Latitude 15",
-    category: "Gaming",
-    processor: "Intel Core i7",
-    ram: "16 Go",
-    storage: "512 Go SSD",
-    price: 450000,
-    image: LaptopGaming,
-    description: "Ordinateur performant pour jeux et création.",
-    visible: true,
-  },
+const make = (
+  slug,
+  category,
+  usage,
+  name,
+  price = null,
+  extra = {}
+) => {
+  const {
+    imageExtension = 'jpg',
+    ...other
+  } = extra
 
-  {
-    id: 2,
-    name: "Dell Latitude 5420",
-    category: "Bureautique",
-    processor: "Intel Core i5",
-    ram: "8 Go",
-    storage: "256 Go SSD",
-    price: 320000,
-    image: LaptopBureautique,
-    description: "Ordinateur performant pour suite office et internet",
-    visible: true,
-  },
+  return {
+    slug,
+    category,
+    usage,
+    name,
+    ref: 'HUS-' + slug.toUpperCase(),
+    image: `/images/${slug}.${imageExtension}`,
+    price,
+    promo: null,
+    condition: 'used',
+    stock: null,
+    warranty: null,
+    added: '2026-01-01',
 
-  {
-    id: 3,
-    name: "Dell Latitude 5420",
-    category: "Génie Civil",
-    processor: "Intel Core i11",
-    ram: "32 Go",
-    storage: "1000 Go SSD",
-    price: 720000,
-    image: LaptopGenieCivil,
-    description: "Ordinateur performant pour vos création HD.",
-    visible: true,
-  },
+    description: {
+      fr: 'Description à compléter',
+      en: 'Description to be completed',
+    },
 
-    {
-    id: 4,
-    name: "Dell Latitude 5420",
-    category: "Design",
-    processor: "Intel Core i11",
-    ram: "32 Go",
-    storage: "320 Go SSD",
-    price: 220000,
-    image: LaptopDesign,
-    description: "Ordinateur performant pour vos créations visuelles.",
-    visible: true,
-  },
+    specs: {
+      fr: [],
+      en: [],
+    },
 
-{
-    id: 5,
-    name: "Dell Latitude 5420",
-    category: "Génie Logiciel",
-    processor: "Intel Core i5",
-    ram: "16Go",
-    storage: "320 Go SSD",
-    price: 420000,
-    image: LaptopGenieLogiciel,
-    description: "Ordinateur performant pour coder et run vos projets",
-    visible: true,
-  },
+    ...other,
+  }
+}
 
-  {
-    id: 6,
-    name: "Dell Latitude 5420",
-    category: "Comptabilité",
-    processor: "Intel Core i5",
-    ram: "16Go",
-    storage: "320 Go SSD",
-    price: 420000,
-    image: LaptopComptabilite,
-    description: "Ordinateur performant pour votre ERP Sage et autres",
-    visible: true,
-  },
-];
+export default [
+  // ORDINATEURS
+  make('pc-1', 'computers', 'civil', 'HP Latitude 15', 450000, {
+    imageExtension: 'jpeg',
+  }),
+
+  make('pc-2', 'computers', 'office', 'Ordinateur à compléter', null, {
+    imageExtension: 'JPG',
+  }),
+
+  // TÉLÉPHONES
+  make('iphone-13', 'phones', null, 'iPhone 13', 250000, {
+    brand: 'apple',
+    condition: 'used',
+  }),
+
+  // ACCESSOIRES
+  make('ecouteurs-1', 'accessories', null, 'Écouteurs Bluetooth', 12000, {
+    type: 'earphones',
+    condition: 'new',
+  }),
+
+  make('clavier-1', 'accessories', null, 'Clavier sans fil', 15000, {
+    type: 'keyboard',
+    condition: 'new',
+  }),
+
+  make('souris-1', 'accessories', null, 'Souris sans fil', 8000, {
+    type: 'mouse',
+    condition: 'new',
+  }),
+
+  make('powerbank-1', 'accessories', null, 'Power Bank', 18000, {
+    type: 'powerbank',
+    condition: 'new',
+  }),
+]
