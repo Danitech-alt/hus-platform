@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import products from '../data/products'
+import products from '../data/Products.js'
 import { Modal } from '../components'
 import Card from '../components/common/ProductCard'
 
