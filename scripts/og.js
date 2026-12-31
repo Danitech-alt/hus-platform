@@ -1,6 +1,6 @@
 // Crée une page par produit avec ses métadonnées de partage
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
-import products from '../src/data/products.js'
+import products from '../src/data/Products.js'
 import site from '../src/config/siteConfig.js'
 
 const html = readFileSync('dist/index.html', 'utf8')
